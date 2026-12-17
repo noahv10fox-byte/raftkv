@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "raftkv"
+version = "0.1.0"
+description = "A distributed key-value store built on Raft consensus."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Ciberespai Team", email = "noahv10fox@gmail.com" }]
+keywords = ["raft", "consensus", "distributed", "key-value"]
+
+[project.scripts]
+raftkv = "raftkv.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
